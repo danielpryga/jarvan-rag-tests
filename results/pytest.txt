@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pytest.ini
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 28 items
+
+tests/test_api.py::test_health_reports_ok_shape PASSED                   [  3%]
+tests/test_api.py::test_status_shape PASSED                              [  7%]
+tests/test_api.py::test_retrieve_returns_empty_results_for_empty_index PASSED [ 10%]
+tests/test_api.py::test_retrieve_rejects_invalid_top_k PASSED            [ 14%]
+tests/test_api.py::test_retrieve_rejects_out_of_range_min_score PASSED   [ 17%]
+tests/test_api.py::test_documents_list_shape PASSED                      [ 21%]
+tests/test_api.py::test_documents_list_rejects_invalid_limit PASSED      [ 25%]
+tests/test_chunker.py::test_never_splits_mid_word PASSED                 [ 28%]
+tests/test_chunker.py::test_respects_approximate_token_budget PASSED     [ 32%]
+tests/test_chunker.py::test_overlap_carries_trailing_context_into_next_chunk PASSED [ 35%]
+tests/test_chunker.py::test_chunks_never_cross_a_section_boundary PASSED [ 39%]
+tests/test_hashing.py::test_hash_text_is_deterministic_and_sensitive_to_content PASSED [ 42%]
+tests/test_hashing.py::test_hash_file_matches_known_sha256 PASSED        [ 46%]
+tests/test_hashing.py::test_hash_file_changes_when_content_changes PASSED [ 50%]
+tests/test_indexing_integration.py::test_reindex_after_change_replaces_chunks_without_duplicates PASSED [ 53%]
+tests/test_ingest.py::test_ingest_rejects_path_outside_study_prefix PASSED [ 57%]
+tests/test_ingest.py::test_ingest_rejects_unsupported_extension PASSED   [ 60%]
+tests/test_ingest.py::test_ingest_rejects_path_traversal PASSED          [ 64%]
+tests/test_ingest.py::test_ingest_writes_and_indexes_a_document PASSED   [ 67%]
+tests/test_ingest.py::test_ingest_function_rejects_bad_path_directly PASSED [ 71%]
+tests/test_parsers.py::test_txt_parser_extracts_text PASSED              [ 75%]
+tests/test_parsers.py::test_txt_parser_raises_on_empty_file PASSED       [ 78%]
+tests/test_parsers.py::test_markdown_parser_splits_on_headings PASSED    [ 82%]
+tests/test_parsers.py::test_csv_parser_preserves_header_and_row_range PASSED [ 85%]
+tests/test_parsers.py::test_csv_parser_raises_on_empty_file PASSED       [ 89%]
+tests/test_parsers.py::test_json_parser_handles_list_of_records PASSED   [ 92%]
+tests/test_parsers.py::test_json_parser_handles_top_level_object PASSED  [ 96%]
+tests/test_parsers.py::test_json_parser_raises_on_invalid_json PASSED    [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:53
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 28 passed, 2 warnings in 1.67s ========================
